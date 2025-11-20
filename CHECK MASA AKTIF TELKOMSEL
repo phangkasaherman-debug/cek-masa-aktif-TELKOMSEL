@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cek Masa Aktif Telkomsel</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+        }
+        .header {
+            background: #e60012;
+            color: white;
+            padding: 20px;
+            text-align: center;
+            font-size: 22px;
+            font-weight: bold;
+        }
+        .container {
+            max-width: 450px;
+            margin: 30px auto;
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        .title {
+            font-size: 18px;
+            margin-bottom: 15px;
+            text-align: center;
+            font-weight: bold;
+        }
+        .input-box {
+            width: 100%;
+            padding: 12px;
+            font-size: 16px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            margin-bottom: 20px;
+        }
+        .btn {
+            width: 100%;
+            background: #e60012;
+            color: white;
+            padding: 14px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .btn:hover {
+            background: #c3000f;
+        }
+        .result-box {
+            margin-top: 20px;
+            padding: 15px;
+            background: #f9f9f9;
+            border-radius: 8px;
+            border: 1px solid #ddd;
+            font-size: 16px;
+        }
+        .loading {
+            text-align: center;
+            font-size: 16px;
+            padding: 20px;
+            color: #555;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header">Cek Masa Aktif Telkomsel</div>
+
+    <div class="container">
+        <div class="title">Masukkan Tanggal Masa Aktif</div>
+        <input type="date" id="tanggal" class="input-box" />
+        <button class="btn" onclick="cekMasaAktif()">CEK</button>
+
+        <div id="loading" class="loading" style="display:none;">Sedang memproses...</div>
+        <div id="hasil" class="result-box" style="display:none;"></div>
+    </div>
+
+    <script>
+        function cekMasaAktif() {
+            const tgl = document.getElementById("tanggal").value;
+            if (!tgl) {
+                alert("Silakan pilih tanggal masa aktif.");
+                return;
+            }
+
+            document.getElementById("loading").style.display = "block";
+            document.getElementById("hasil").style.display = "none";
+
+            setTimeout(() => {
+                const input = new Date(tgl);
+                const today = new Date();
+                const selisih = Math.ceil((input - today) / (1000 * 60 * 60 * 24));
+
+                let text = "";
+                if (selisih > 0) {
+                    text = `Sisa masa aktif: <b>${selisih} hari</b>`;
+                } else {
+                    text = `Masa aktif sudah <b>kadaluarsa</b>.`;
+                }
+
+                document.getElementById("hasil").innerHTML = text;
+                document.getElementById("loading").style.display = "none";
+                document.getElementById("hasil").style.display = "block";
+            }, 800);
+        }
+    </script>
+
+</body>
+</html>
